@@ -201,6 +201,7 @@ Each component has its own test in [`tests/`](tests/), run from Thonny with the 
 
 | Test | Tests |
 |---|---|
+| [`test_timing.py`](tests/test_timing.py) | Measured sensor period and display redraw time |
 | [`test_ultrasonic.py`](tests/test_ultrasonic.py) | Both sensors, raw and filtered distance |
 | [`test_display.py`](tests/test_display.py) | Display text and drawing |
 | [`test_buzzer.py`](tests/test_buzzer.py) | Tone and beeping at several distances |
