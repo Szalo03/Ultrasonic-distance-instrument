@@ -214,7 +214,7 @@ Each component has its own test in [`tests/`](tests/), run from Thonny with the 
 
 ## Timing plan
 
-The program runs five `uasyncio` tasks, so a slow display update does not delay the measurement. The interrupt handler only stores the time of the ECHO edges, all calculations run in the tasks.
+The program runs five `uasyncio` tasks that take turns, so no task has to wait for a whole loop of another one. The interrupt handler only stores the time of the ECHO edges, all calculations run in the tasks. Drawing the screen (about 20 ms) can delay the next measurement a little, but not the measured distance, because the echo time is taken in the interrupt (see [Timing](#timing)).
 
 | Task | Interval | Responsibility |
 |---|---|---|
@@ -223,7 +223,7 @@ The program runs five `uasyncio` tasks, so a slow display update does not delay 
 | `button_task` | 20 ms | Read the button, switch the modes |
 | `buzzer_task` | 20 ms | Beeping by distance, STOP tone, collision alarm |
 | `light_task` | 50 ms | Hazard LEDs blinking |
-| `display_task` | 150 ms | Redraw the screen |
+| `display_task` | 150 ms pause (≈ 170 ms with drawing) | Redraw the screen |
 
 ---
 
@@ -264,7 +264,7 @@ Left sensor, flat obstacle perpendicular to the sensor, readings printed by [`te
 
 ### Timing
 
-Measured by [`test_timing.py`](tests/test_timing.py): the same measurement loop as `main.py` and a display redraw every 150 ms run together for 10 s. The test screen has the bars, two distances and a big `STOP` text, so it is close to the heaviest normal screen. Three runs, values as min / average / max:
+Measured by [`test_timing.py`](tests/test_timing.py): the same measurement loop as `main.py` and a display redraw every 150 ms run together for 10 s. The test screen has the bars, two distances and a big `STOP` text, similar to the normal screen when the STOP distance is reached. Screens with more text, e.g. `PREPARE FOR CRASH`, take longer to draw, because the drawing time grows with the amount of rotated text. Three runs, values as min / average / max:
 
 | Quantity | Planned | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|---|
@@ -288,14 +288,14 @@ Measured by [`test_timing.py`](tests/test_timing.py): the same measurement loop 
 | Nothing in front of the sensor / no echo | `---` on the display, buzzer silent |
 | Obstacle farther than 400 cm | `---` (out of range) |
 | Sensor disconnected | `---` for that sensor, the other one keeps working |
-| Obstacle closer than about 2 cm | below its minimum range the sensor reports about 2–3 cm, or `---` when it gets no echo |
+| Obstacle very close to the sensor | closer than about 2 cm: `---`; a little farther the value jumps between about 4 and 10 cm; from about 5 cm it measures correctly |
 | Hand put in front of the sensor from the side | no collision warning (jump in distance is ignored) |
 | Slow approach (normal parking) | only beeping, no collision warning |
 | Fast approach up to the bumper | WARNING → DANGER → CRASH |
 
 ### Limitations
 
-- Range of the HC-SR04 is 2–400 cm and its measuring angle is 15° (datasheet); soft or strongly angled surfaces may not reflect enough sound.
+- Range of the HC-SR04 is 2–400 cm and its measuring angle is 15° (datasheet); in our measurement it reads reliably only from about 5 cm. Soft or strongly angled surfaces may not reflect enough sound.
 - The speed of sound is taken as constant (343 m/s at 20 °C); without temperature compensation the error is about 0.18 % per °C.
 - The rear collision warning is a small-scale model (see [Rear collision warning](#rear-collision-warning)).
 - The display only receives data, so a disconnected display cannot be detected by the program.
@@ -350,3 +350,5 @@ or inside the `docs` folder with `make html` (Linux, macOS) or `make.bat html` (
 - With the bumper at the bottom and the distances at the top, the screen looked more like a front parking sensor and was hard to read in the model. The display is therefore mounted upside down and all text is drawn rotated by 180°, while the graphics stay the same (see the photo before the change and the [display screens](#display) after it).
 
 <p align="center"><img src="Images/week4_display.jpg" alt="Week 4 display before the text rotation" width="350" /></p>
+
+**Week 5** – Distance and timing measured on real hardware (see [Testing](#testing)). The readings vary by less than 0.6 cm up to 50 cm, and the sensor measures reliably from about 5 cm. The timing test showed that drawing one screen takes about 20 ms, mostly because of the rotated text drawn pixel by pixel; it can delay the next measurement by up to about 25 ms, but it does not affect the measured distance.
