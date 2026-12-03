@@ -215,10 +215,10 @@ def num_text(cm):
 
 
 # ---------- drawing ----------
-# Screen 84 x 48 px:
+# Screen 84 x 48 px in the display's own coordinates
+# (the display is mounted upside down, so on the model it is rotated by 180°):
 #   top:    left distance | "cm" | right distance
-#   middle: bars above each half of the bumper - they show the free space:
-#           far away all 5 are lit, they disappear as the obstacle gets closer
+#   middle: five bars per side, the one for the current zone is bold
 #   bottom: rear bumper seen from above, MUTE inside
 #   STOP:   big text over the middle when the STOP distance is reached
 BAR_WIDTHS = (10, 16, 22, 28, 34)  # nearest bar (at the bumper) ... top bar
