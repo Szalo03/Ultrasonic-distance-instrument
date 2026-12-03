@@ -62,7 +62,7 @@ SET_TIMEOUT_MS = 15_000  # SET mode is cancelled after this time
 MESSAGE_MS = 1_500       # how long "SAVED" / "DELETED" is shown
 BLINK_MS = 300           # blink half-period
 SETTINGS_FILE = "settings.json"
-CRASH_TEXT = "eCall 112"  # max 10 characters, e.g. "GAME OVER"
+CRASH_TEXT = "eCall 112"  # max 10 characters
 
 MODE_NORMAL, MODE_SET, MODE_MESSAGE = 0, 1, 2
 
