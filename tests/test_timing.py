@@ -11,12 +11,16 @@ times with ticks_us() and prints the results in the shell:
       of it SPI send:      min / avg / max  ms
     Last distances:        left ... cm, right ... cm
 
-Expected result:
+Expected result (before the measurement):
 - Each sensor period about 120 ms (2 x 60 ms), even while the display is
   redrawn, because the tasks run with uasyncio.
 - Display redraw period a little over 150 ms (150 ms pause + drawing).
 - Display draw + send only a few ms; sending 504 bytes over SPI at
   3.2 MHz takes about 1.3 ms in theory.
+
+Measured result: drawing takes about 20 ms (the rotated text is drawn pixel
+by pixel), so a sensor period is sometimes up to about 146 ms; see the
+Timing section in README.md.
 
 Run it from Thonny; the class files from src/ must be saved on the Pico.
 
