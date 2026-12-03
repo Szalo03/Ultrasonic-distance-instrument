@@ -244,20 +244,23 @@ Only built-in MicroPython modules are needed: `machine`, `time`, `framebuf`, `ua
 
 ## Testing
 
-### Distance accuracy
+### Distance measurement
 
-Measured with a tape measure, flat obstacle perpendicular to the sensor. *The values will be added after the measurement in week 5.*
+Left sensor, flat obstacle perpendicular to the sensor, readings printed by [`test_ultrasonic.py`](tests/test_ultrasonic.py), 17–18 raw readings at each distance. The distance was set only roughly with a tape measure, so the table mainly shows how much the readings vary when nothing moves.
 
-| Real distance | Measured distance |
-|---|---|
-| 5 cm | |
-| 10 cm | |
-| 20 cm | |
-| 50 cm | |
-| 100 cm | |
-| 200 cm | |
+| Distance (tape measure, approx.) | Mean | Min – max | Spread | Std. deviation |
+|---|---|---|---|---|
+| 5 cm | 5.32 cm | 5.16 – 5.75 cm | 0.58 cm | 0.16 cm |
+| 10 cm | 10.19 cm | 10.10 – 10.27 cm | 0.17 cm | 0.06 cm |
+| 20 cm | 20.94 cm | 20.65 – 21.20 cm | 0.55 cm | 0.23 cm |
+| 50 cm | 49.34 cm | 49.25 – 49.43 cm | 0.17 cm | 0.05 cm |
+| 100 cm | 98.65 cm | 98.30 – 99.28 cm | 0.98 cm | 0.33 cm |
+| 150 cm | 150.00 cm | 148.96 – 151.40 cm | 2.44 cm | 0.69 cm |
 
-When the obstacle does not move, the displayed value stays the same. Each sensor is measured every 120 ms (the two sensors alternate every 60 ms).
+- Up to 50 cm the readings vary by less than 0.6 cm, at 100 cm by about 1 cm and at 150 cm by about 2.4 cm, because the echo from a farther obstacle is weaker.
+- The median filter removes single jumps: at 5 cm one raw reading of 5.75 cm did not get into the filtered value (5.30 cm).
+- The display shows whole centimetres. Up to 50 cm the displayed value stays the same when the obstacle does not move; at 100–150 cm it changes by ±1 cm.
+
 
 ### Edge cases
 
