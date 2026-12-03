@@ -283,15 +283,18 @@ Measured by [`test_timing.py`](tests/test_timing.py): the same measurement loop 
 
 ### Edge cases
 
-| Situation | Behaviour |
-|---|---|
-| Nothing in front of the sensor / no echo | `---` on the display, buzzer silent |
-| Obstacle farther than 400 cm | `---` (out of range) |
-| Sensor disconnected | `---` for that sensor, the other one keeps working |
-| Obstacle very close to the sensor | closer than about 2 cm: `---`; a little farther the value jumps between about 4 and 10 cm; from about 5 cm it measures correctly |
-| Hand put in front of the sensor from the side | no collision warning (jump in distance is ignored) |
-| Slow approach (normal parking) | only beeping, no collision warning |
-| Fast approach up to the bumper | WARNING → DANGER → CRASH |
+All cases were tested on the hardware.
+
+| Situation | Expected | Result |
+|---|---|---|
+| Nothing in front of the sensor / no echo | `---` on the display, buzzer silent | ✓ as expected |
+| Obstacle farther than 400 cm | `---` (out of range) | ✓ as expected |
+| Sensor disconnected | `---` for that sensor, the other one keeps working | ✓ as expected |
+| Obstacle very close to the sensor | below its minimum range about 2–3 cm, or `---` when there is no echo | ✗ different: closer than about 2 cm `---`; a little farther the value jumps between about 4 and 10 cm; from about 5 cm it measures correctly |
+| Hand put in front of the sensor from the side | no collision warning (jump in distance is ignored) | ✓ as expected |
+| Slow approach (normal parking) | only beeping, no collision warning | ✓ as expected |
+| Fast approach up to the bumper | WARNING → DANGER → CRASH | ✓ as expected |
+
 
 ### Limitations
 
