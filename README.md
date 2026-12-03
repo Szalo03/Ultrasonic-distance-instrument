@@ -219,7 +219,7 @@ The program runs five `uasyncio` tasks that take turns, so no task has to wait f
 | Task | Interval | Responsibility |
 |---|---|---|
 | ECHO interrupt | on each edge | Stores the time of the rising and falling edge |
-| `measure_task` | 60 ms, sensors alternate (each side every 120 ms) | Trigger a sensor, compute and filter the distance, update the collision warning |
+| `measure_task` | 60 ms, sensors alternate (each side every 120 ms, measured average 124 ms) | Trigger a sensor, compute and filter the distance, update the collision warning | alternate (each side every 120 ms) | Trigger a sensor, compute and filter the distance, update the collision warning |
 | `button_task` | 20 ms | Read the button, switch the modes |
 | `buzzer_task` | 20 ms | Beeping by distance, STOP tone, collision alarm |
 | `light_task` | 50 ms | Hazard LEDs blinking |
