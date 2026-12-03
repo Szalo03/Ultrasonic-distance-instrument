@@ -262,6 +262,25 @@ Left sensor, flat obstacle perpendicular to the sensor, readings printed by [`te
 - The display shows whole centimetres. Up to 50 cm the displayed value stays the same when the obstacle does not move; at 100–150 cm it changes by ±1 cm.
 
 
+### Timing
+
+Measured by [`test_timing.py`](tests/test_timing.py): the same measurement loop as `main.py` and a display redraw every 150 ms run together for 10 s. The test screen has the bars, two distances and a big `STOP` text, so it is close to the heaviest normal screen. Three runs, values as min / average / max:
+
+| Quantity | Planned | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|---|
+| Left sensor period | 120 ms | 119.7 / 124.4 / 143.2 ms | 120.2 / 124.1 / 145.7 ms | 120.3 / 124.0 / 142.9 ms |
+| Right sensor period | 120 ms | 119.8 / 124.4 / 143.1 ms | 120.1 / 124.3 / 145.7 ms | 120.2 / 124.0 / 141.9 ms |
+| Display redraw period | 150 ms + drawing | 170.7 / 171.8 / 174.2 ms | 169.1 / 171.0 / 174.3 ms | 168.0 / 170.1 / 174.7 ms |
+| Display draw + send | – | 20.9 / 21.6 / 24.4 ms | 19.1 / 20.7 / 24.4 ms | 17.9 / 19.6 / 24.4 ms |
+| of it SPI send | ≈ 1.3 ms (504 B at 3.2 MHz) | 2.0 / 2.0 / 2.1 ms | 2.0 / 2.0 / 2.1 ms | 2.0 / 2.0 / 2.1 ms |
+
+- Drawing one screen takes about 20 ms, of which sending it over SPI is only 2 ms. Most of the time is spent on the text rotated by 180°, which is drawn pixel by pixel in Python (`flip_text`).
+- The uasyncio tasks take turns, so while the screen is being drawn the measurement task has to wait. One sensor period is then up to about 146 ms instead of 120 ms, on average 124 ms. This only delays the next reading; the measured distance is not affected, because the ECHO edges are timed in a hard interrupt.
+- The display is redrawn every 150 ms pause + about 20 ms drawing, i.e. about 6 times per second.
+- **Possible improvement:** each rotated character could be prepared only once, stored, and then copied to the screen with the built-in `blit()` (written in C) instead of the pixel-by-pixel loop in Python. This would shorten the drawing to a few ms. It was not done, because it could no longer be tested on the hardware.
+
+
+
 ### Edge cases
 
 | Situation | Behaviour |
