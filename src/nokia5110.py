@@ -56,7 +56,7 @@ class PCD8544(framebuf.FrameBuffer):
         self.command(0x21)           # extended instruction set
         self.command(self.contrast)  # contrast (Vop)
         self.command(0x04)           # temperature coefficient
-        self.command(0x14)           # bias 1:48
+        self.command(0x14)           # bias 1:40
         self.command(0x20)           # basic instruction set
         self.command(0x0C)           # normal display mode
         self.clear()
