@@ -59,7 +59,7 @@ HAZARD_PIN = 26          # both red LEDs, each with its own resistor
 # ---------- settings ----------
 MEASURE_MS = 60          # time for one sensor, the other one follows
 SET_TIMEOUT_MS = 15_000  # SET mode is cancelled after this time
-MESSAGE_MS = 1_500       # how long "SAVED" / "DELETED" is shown
+MESSAGE_MS = 1_500       # how long "SAVED" / "STOP deleted" is shown
 BLINK_MS = 300           # blink half-period
 SETTINGS_FILE = "settings.json"
 CRASH_TEXT = "eCall 112"  # max 10 characters
