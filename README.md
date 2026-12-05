@@ -322,7 +322,7 @@ or inside the `docs` folder with `make html` (Linux, macOS) or `make.bat html` (
 
 ## Poster and video
 
-<p align="center"><a href="Images/Poster.pdf"><img src="Images/Poster.png" alt="Project poster" width="500" /></a></p>
+<p align="center"><a href="Images/Poster.pdf"><img src="Images/Poster.png" alt="Project poster" width="100%" />
 
 - **Poster:** [Poster.pdf](Images/Poster.pdf) (A3)
 - **Video:** *will be added*
