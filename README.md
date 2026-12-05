@@ -358,3 +358,11 @@ or inside the `docs` folder with `make html` (Linux, macOS) or `make.bat html` (
 <p align="center"><img src="Images/week4_display.jpg" alt="Week 4 display before the text rotation" width="350" /></p>
 
 **Week 5** – Distance and timing measured on real hardware (see [Testing](#testing)). The readings vary by less than 0.6 cm up to 50 cm, and the sensor measures reliably from about 5 cm. The timing test showed that drawing one screen takes about 20 ms, mostly because of the rotated text drawn pixel by pixel; it can delay the next measurement by up to about 25 ms, but it does not affect the measured distance.
+
+<p align="center">
+  <img src="Images/week5_prototype.jpg" alt="Final prototype" width="24%" />
+  <img src="Images/week5_display.jpg" alt="Real display: left 19 cm, right 92 cm, buzzer muted" width="24%" />
+  <img src="Images/week5_crash.jpg" alt="Prototype after a detected crash" width="24%" />
+  <img src="Images/week5_measurement.jpg" alt="Distance measurement with a tape measure" width="24%" />
+</p>
+<p align="center"><sub>Final prototype · real display (19 cm / 92 cm, muted) · detected crash · distance measurement</sub></p>
