@@ -10,7 +10,7 @@ A rear parking sensor model built on a **Raspberry Pi Pico W** in **MicroPython*
 |---|---|
 | [Marek&nbsp;Šádek](https://github.com/SadekMarek) | First prototype ([`tests/prototype.py`](tests/prototype.py)), wiring of the hardware |
 | [Marek&nbsp;Gláser](https://github.com/glasermarek) | Software: component classes, main program with `uasyncio` tasks, rear collision warning, tests, Sphinx documentation, README |
-| [Dávid&nbsp;Szalay](https://github.com/Szalo03) | Poster, wiring diagram and component pinouts in the README |
+| [Dávid&nbsp;Szalay](https://github.com/Szalo03) | Poster, [wiring diagram](Images/Wiring_diagram.png) and component pinouts in the README |
 
 The project design, testing on the hardware and the measurements were done together in the lab.
 
