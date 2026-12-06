@@ -324,10 +324,13 @@ or inside the `docs` folder with `make html` (Linux, macOS) or `make.bat html` (
 
 ## Poster and video
 
+### Poster
+
 <p align="center"><a href="Images/Poster.pdf"><img src="Images/Poster.png" alt="Project poster" width="100%" /></a></p>
 
-- **Poster:** [Poster.pdf](Images/Poster.pdf) (A3)
-- **Video:**
+Click the poster to open the A3 PDF.
+
+### Video
 
 https://github.com/user-attachments/assets/b361f52b-8adf-487e-a710-acbe254a5d97
 
